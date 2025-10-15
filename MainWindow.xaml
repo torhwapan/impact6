@@ -1,0 +1,28 @@
+<Window x:Class="ImpactAnalysisSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ImpactAnalysisSystem"
+        mc:Ignorable="d"
+        Title="Impact Analysis System"
+        Height="768"
+        Width="1024" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 导航栏 -->
+        <StackPanel Orientation="Horizontal" Background="#2c3e50" Height="50">
+            <Button x:Name="btnDbConnect" Content="Database Connection Management" Margin="10" Foreground="White" Background="Transparent" Click="BtnDbConnect_Click"/>
+            <Button x:Name="btnImpact" Content="Impact Configuration Management" Margin="10" Foreground="White" Background="Transparent" Click="BtnImpact_Click"/>
+            <Button x:Name="btnAction" Content="Action Configuration Management" Margin="10" Foreground="White" Background="Transparent" Click="BtnAction_Click"/>
+            <Button x:Name="btnExecute" Content="Impact Execution" Margin="10" Foreground="White" Background="Transparent" Click="BtnExecute_Click"/>
+        </StackPanel>
+
+        <!-- 页面容器 -->
+        <Frame x:Name="mainFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

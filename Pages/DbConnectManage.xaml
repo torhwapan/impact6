@@ -1,0 +1,40 @@
+<Page x:Class="ImpactAnalysisSystem.Pages.DbConnectManage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ImpactAnalysisSystem.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="Database Connection Management">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 按钮区域 -->
+        <StackPanel Orientation="Horizontal" Margin="15,15,15,10" Grid.Row="0">
+            <Button x:Name="btnAdd" Content="Add Connection" Margin="5" Width="120" Height="35" FontSize="14" Click="BtnAdd_Click"/>
+            <Button x:Name="btnEdit" Content="Edit Connection" Margin="5" Width="120" Height="35" FontSize="14" Click="BtnEdit_Click"/>
+            <Button x:Name="btnDelete" Content="Delete Connection" Margin="5" Width="120" Height="35" FontSize="14" Click="BtnDelete_Click"/>
+            <Button x:Name="btnRefresh" Content="Refresh" Margin="5" Width="120" Height="35" FontSize="14" Click="BtnRefresh_Click"/>
+        </StackPanel>
+
+        <!-- 表格区域 -->
+        <DataGrid x:Name="dgDbConnects" Grid.Row="1" Margin="15" AutoGenerateColumns="False" SelectionMode="Single" CanUserAddRows="False" FontSize="13" Height="500">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Connection Name" Binding="{Binding ConnectName}" Width="150"/>
+            <DataGridTextColumn Header="IP Address" Binding="{Binding Ip}" Width="120"/>
+            <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="80"/>
+            <DataGridTextColumn Header="Schema" Binding="{Binding Schema}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- 状态栏 -->
+        <StatusBar Grid.Row="2" Margin="15">
+            <TextBlock x:Name="statusText" Text="就绪" FontSize="13"/>
+        </StatusBar>
+    </Grid>
+</Page>
